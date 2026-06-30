@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#181d22" />
+    <title>Mahsulotlar katalogi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <section class="categories-rail" aria-labelledby="categoriesTitle">
+        <div class="categories-rail__head">
+          <a class="brand-mark categories-rail__brand" href="/" aria-label="Zavod Baza">
+            <img class="brand-logo" src="/logo.png" alt="Zavod Baza" />
+          </a>
+
+          <div class="categories-rail__title-wrap">
+            <p class="categories-rail__kicker">Vitrina</p>
+          </div>
+
+          <button
+            id="searchFab"
+            class="contacts-fab contacts-fab--search categories-rail__search"
+            type="button"
+            aria-label="Tovarlar qidiruvi"
+            aria-expanded="false"
+            aria-controls="searchModal"
+          >
+            <svg
+              class="contacts-fab__icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M10.5 4a6.5 6.5 0 1 0 4.05 11.58l4.44 4.45 1.41-1.42-4.44-4.44A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"
+              />
+            </svg>
+            <span class="contacts-fab__text">Qidiruv</span>
+          </button>
+        </div>
+
+        <div class="categories-rail__viewport">
+          <div
+            id="categories"
+            class="category-grid category-grid--rail"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <section id="catalogStart" class="catalog-layout">
+        <section id="catalogContent" class="content panel">
+          <div class="panel-head panel-head--content">
+            <div>
+              <p class="panel-kicker">Vitrina</p>
+              <h2 id="productsTitle">Mahsulotlar</h2>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div
+              id="catalogFeedback"
+              class="catalog-feedback"
+              aria-live="polite"
+            ></div>
+          </div>
+
+          <div id="products" class="product-grid" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="floating-fab-group">
+      <button
+        id="languageFab"
+        class="contacts-fab contacts-fab--language"
+        type="button"
+        aria-label="Tilni almashtirish"
+      >
+        <svg
+          class="contacts-fab__icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm6.9 9h-3.04a15.7 15.7 0 0 0-1.2-5.02A8.03 8.03 0 0 1 18.9 11ZM12 4.05c.96 1.13 2.27 3.42 2.8 6.95H9.2C9.73 7.47 11.04 5.18 12 4.05ZM4.1 13h3.04a15.7 15.7 0 0 0 1.2 5.02A8.03 8.03 0 0 1 4.1 13Zm3.04-2H4.1a8.03 8.03 0 0 1 4.24-5.02A15.7 15.7 0 0 0 7.14 11ZM12 19.95c-.96-1.13-2.27-3.42-2.8-6.95h5.6c-.53 3.53-1.84 5.82-2.8 6.95ZM15.66 18.02A15.7 15.7 0 0 0 16.86 13h3.04a8.03 8.03 0 0 1-4.24 5.02Z"
+          />
+        </svg>
+        <span class="contacts-fab__text">Til</span>
+      </button>
+
+      <button
+        id="contactsFab"
+        class="contacts-fab"
+        type="button"
+        aria-label="Kontaktlarni ochish"
+      >
+        <svg
+          class="contacts-fab__icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M7.62 10.79a15.05 15.05 0 0 0 5.59 5.59l1.87-1.87a1 1 0 0 1 1.02-.24c1.12.37 2.31.56 3.54.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4.5a1 1 0 0 1 1-1h4.17a1 1 0 0 1 1 1c0 1.23.19 2.42.56 3.54a1 1 0 0 1-.24 1.02Z"
+          />
+        </svg>
+        <span class="contacts-fab__text">Kontaktlar</span>
+      </button>
+    </div>
+
+    <div id="searchModal" class="search-modal hidden">
+      <div
+        class="search-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="searchModalTitle"
+      >
+        <button
+          id="searchCloseBtn"
+          class="search-modal__close"
+          type="button"
+          aria-label="Yopish"
+        >
+          &times;
+        </button>
+
+        <div class="search-modal__head">
+          <p class="search-modal__kicker">Qidiruv</p>
+          <h2 id="searchModalTitle">Tovarlar qidiruvi</h2>
+        </div>
+
+        <label class="search-shell search-shell--modal" for="productSearch">
+          <span class="search-shell__label">Tovarlar qidiruvi</span>
+          <input
+            id="productSearch"
+            type="search"
+            inputmode="search"
+            placeholder="Tovar nomi yoki artiqul"
+            autocomplete="off"
+          />
+        </label>
+
+        <section
+          id="searchResultsSection"
+          class="search-results search-results--modal hidden"
+          aria-live="polite"
+        >
+          <div class="search-results__head">
+            <h3>Qidiruv natijalari</h3>
+            <p id="searchResultsFeedback" class="search-results__feedback"></p>
+          </div>
+          <div id="searchResults" class="product-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="applicationModal" class="application-modal hidden">
+      <div
+        class="application-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="applicationModalTitle"
+        aria-describedby="applicationModalDescription"
+      >
+        <button
+          id="applicationCloseBtn"
+          class="application-modal__close"
+          type="button"
+          aria-label="Yopish"
+        >
+          &times;
+        </button>
+
+        <div class="application-modal__head">
+          <p class="application-modal__kicker">Rasmiylashtirish</p>
+          <h2 id="applicationModalTitle">So'rov qoldirish</h2>
+        </div>
+
+        <p id="applicationModalDescription" class="application-modal__text">
+          Aloqa uchun telefon raqamingizni kiriting. So'rov brauzer orqali ham,
+          Telegram orqali ham admin panelga yuboriladi.
+        </p>
+
+        <form id="applicationForm" class="application-form">
+          <label class="application-field" for="applicationPhone">
+            <span>Telefon</span>
+            <input
+              id="applicationPhone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="13"
+              value="+998"
+              required
+            />
+          </label>
+
+          <label class="application-field" for="applicationComment">
+            <span>Izoh</span>
+            <textarea
+              id="applicationComment"
+              rows="4"
+              placeholder="Agar buyurtma bo'yicha istaklaringiz bo'lsa, yozib qoldiring"
+            ></textarea>
+          </label>
+
+          <p
+            id="applicationError"
+            class="application-form__error"
+            aria-live="polite"
+          ></p>
+
+          <div class="application-form__actions">
+            <button
+              id="applicationCancelBtn"
+              class="application-btn application-btn--secondary"
+              type="button"
+            >
+              Bekor qilish
+            </button>
+            <button
+              id="applicationSubmitBtn"
+              class="application-btn application-btn--primary"
+              type="submit"
+              disabled
+            >
+              So'rov yuborish
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="contactsModal" class="contacts-modal hidden">
+      <div
+        class="contacts-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contactsModalTitle"
+        aria-describedby="contactsModalDescription"
+      >
+        <button
+          id="contactsCloseBtn"
+          class="contacts-modal__close"
+          type="button"
+          aria-label="Kontaktlarni yopish"
+        >
+          &times;
+        </button>
+
+        <div class="contacts-modal__head">
+          <p class="contacts-modal__kicker">A'loqa</p>
+          <h2 id="contactsModalTitle">Kontaktlar</h2>
+          <p id="contactsModalDescription" class="contacts-modal__text">
+            Bog'lanish, shikoyat, taklif va buyurtmalar bo'yicha har qanday
+            savollar uchun xodimlarimiz kontaktlari.
+          </p>
+        </div>
+
+        <p
+          id="contactsFeedback"
+          class="contacts-modal__feedback"
+          aria-live="polite"
+        ></p>
+
+        <div id="contactsList" class="contacts-grid" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1015" />
+    <title>Вход в админку</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin/login.css" />
+  </head>
+  <body class="login-body">
+    <div class="login-noise" aria-hidden="true"></div>
+
+    <main class="login-shell">
+      <section class="login-card">
+        <p class="login-card__eyebrow">authorization</p>
+        <h2>Вход в админку</h2>
+        <p class="login-card__text">Введите логин и пароль администратора.</p>
+
+        <form id="loginForm" class="login-form">
+          <label class="login-field" for="login">
+            <span>Логин</span>
+            <input id="login" type="text" autocomplete="username" required />
+          </label>
+
+          <label class="login-field" for="password">
+            <span>Пароль</span>
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+
+          <p id="error" class="login-error" aria-live="polite"></p>
+
+          <button id="submitButton" class="login-button" type="submit">
+            Войти
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/admin/login.js"></script>
+  </body>
+</html>

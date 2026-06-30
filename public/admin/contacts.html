@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1015" />
+    <title>Админка: контакты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-bg" aria-hidden="true"></div>
+    <div id="shellOverlay" class="shell-overlay"></div>
+
+    <div class="admin-shell">
+      <aside id="adminSidebar" class="admin-sidebar">
+        <section class="admin-profile">
+          <span class="admin-profile__label">Текущий администратор</span>
+          <strong id="adminName" class="admin-profile__name"
+            >Администратор</strong
+          >
+        </section>
+
+        <nav class="admin-nav">
+          <a
+            class="admin-nav__link"
+            data-page="products"
+            href="/admin/products.html"
+            >Товары</a
+          >
+          <a
+            class="admin-nav__link"
+            data-page="categories"
+            href="/admin/categories.html"
+            >Категории</a
+          >
+          <a class="admin-nav__link" data-page="orders" href="/admin/orders.html"
+            >Заявки</a
+          >
+          <a
+            class="admin-nav__link"
+            data-page="contacts"
+            href="/admin/contacts.html"
+            >Контакты</a
+          >
+          <a
+            class="admin-nav__link"
+            data-page="security"
+            href="/admin/security.html"
+            >Доступ</a
+          >
+        </nav>
+
+        <div class="admin-sidebar__footer">
+          <a class="button button--ghost" href="/catalog/">Открыть каталог</a>
+          <button
+            class="button button--danger"
+            type="button"
+            data-action="logout"
+          >
+            Выйти
+          </button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-page">
+          <button id="shellToggle" class="shell-toggle" type="button">
+            Меню
+          </button>
+          <section id="pageRoot"></section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/admin/contacts.js"></script>
+  </body>
+</html>
